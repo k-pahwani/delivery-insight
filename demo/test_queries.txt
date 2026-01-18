@@ -1,0 +1,160 @@
+# Test Queries for Delivery Failure Analysis System
+
+This file contains test queries organized by category for validation and testing.
+
+## Root Cause Analysis Queries
+
+### General Failure Analysis
+- What are the main causes of delivery failures?
+- Why do deliveries fail?
+- What are the top reasons for delivery delays?
+- Explain the root causes of delivery failures
+
+### City-Specific
+- Why were deliveries delayed in Mumbai yesterday?
+- What caused delivery failures in Delhi last week?
+- Why are there more failures in Bangalore?
+- Explain delivery issues in Chennai last month
+
+### Warehouse-Specific
+- Explain the top reasons for delivery failures linked to Warehouse 9 in August?
+- Why is Warehouse 5 having high failure rates?
+- What are the issues with Warehouse 10?
+- Show me warehouse 9 performance in August
+
+### Client-Specific
+- Why did client 337 orders fail in the past week?
+- What are the main issues with client 50's deliveries?
+- Why is client 100 experiencing delays?
+- Analyze client 200's delivery performance
+
+### Time-Specific
+- What caused delays during the morning rush hour?
+- Why do failures spike on weekends?
+- What happens during peak hours?
+- Analyze weekend delivery performance
+
+## Comparison Queries
+
+### City Comparison
+- Compare delivery failure causes between Mumbai and Delhi last month?
+- How does Bangalore compare to Chennai in delivery performance?
+- Compare Mumbai vs Delhi delivery success rates
+
+### Warehouse Comparison
+- Compare Warehouse 9 and Warehouse 10 performance in August
+- Which warehouses have better performance?
+- Compare top 5 warehouses by success rate
+
+### Driver Comparison
+- Compare top 5 drivers by success rate
+- Which drivers have the best performance?
+- Compare driver 101 vs driver 205
+
+## Trend Analysis Queries
+
+### Monthly Trends
+- Show me delivery failure trends over the last 3 months
+- What is the failure rate trend for August?
+- How has delivery performance changed over time?
+
+### Weekly Patterns
+- Show me weekly failure patterns
+- Which day of the week has the most failures?
+- Analyze day-of-week performance patterns
+
+### Hourly Patterns
+- What time of day do most delays occur?
+- Analyze hourly delivery performance
+- When do most failures happen during the day?
+
+## Performance Analysis Queries
+
+### Warehouse Performance
+- Show me warehouse 9 performance in August
+- Which warehouses have the highest failure rates?
+- Analyze warehouse efficiency
+
+### Driver Performance
+- Show me driver 101 performance
+- Which drivers have the most delays?
+- Analyze driver success rates
+
+### Client Performance
+- Show me client 50's delivery performance
+- Which clients have the most failed orders?
+- Analyze client satisfaction metrics
+
+## External Factors Analysis
+
+### Traffic Impact
+- What external factors cause the most delays?
+- How does heavy traffic affect delivery times?
+- Analyze traffic impact on deliveries
+
+### Weather Impact
+- How does rain affect delivery performance?
+- What is the impact of fog on deliveries?
+- Analyze weather-related delays
+
+### Event Impact
+- What are the likely causes of delivery failures during the festival period, and how should we prepare?
+- How do festivals affect delivery performance?
+- Analyze seasonal patterns
+
+## Predictive/Risk Analysis Queries
+
+### New Client Onboarding
+- If we onboard Client Y with ~20,000 extra monthly orders, what new failure risks should we expect and how do we mitigate them?
+- What risks should we expect with a new client?
+- Analyze onboarding risk factors
+
+### Capacity Planning
+- What risks should we expect if we increase order volume by 30%?
+- How would doubling order volume affect performance?
+- Analyze capacity constraints
+
+### Seasonal Planning
+- What should we prepare for during the holiday season?
+- How should we prepare for peak periods?
+- Analyze seasonal risks
+
+## General Insights Queries
+
+### Overall Statistics
+- What is the overall delivery failure rate?
+- Show me delivery performance summary
+- Give me an overview of delivery operations
+
+### Top Issues
+- What are the top 5 reasons for delivery failures?
+- Which warehouses need the most attention?
+- What are the biggest bottlenecks?
+
+### Operational Insights
+- What operational changes would improve delivery success rate?
+- What are the biggest bottlenecks in our delivery process?
+- How can we improve delivery performance?
+
+## Error Handling Test Queries
+
+### Invalid Entities
+- Why were deliveries delayed in NonExistentCity yesterday?
+- Show me warehouse 999 performance
+- Analyze client 99999 orders
+
+### Invalid Time Periods
+- What happened in 2030?
+- Show me last century data
+- Analyze future deliveries
+
+### Empty Results
+- Why did deliveries fail in EmptyCity?
+- Analyze warehouse 0 performance
+- Show me client 0 orders
+
+### Edge Cases
+- 
+- What if there are no deliveries?
+- Analyze performance with no data
+- Show me results for empty dataset
