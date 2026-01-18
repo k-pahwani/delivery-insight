@@ -45,7 +45,6 @@ delivery-insight/
 │   └── data_paths.py
 ├── outputs/                        # Generated outputs
 ├── tests/                          # Test suites
-├── tasks/                          # Task definitions
 ├── main.py                         # Entry point
 └── requirements.txt                # Dependencies
 ```
@@ -138,16 +137,16 @@ The system will:
 
 ## System Architecture
 
-1. **Data Aggregation** (Task 001)
+1. **Data Aggregation**
    - Loads and joins all CSV files
    - Creates unified dataset with order-level granularity
 
-2. **Root Cause Analysis** (Task 002)
+2. **Root Cause Analysis**
    - Extracts failure reasons from multiple sources
    - Correlates events (traffic, weather, warehouse issues)
    - Identifies patterns and systemic issues
 
-3. **Natural Language Processing** (Task 003)
+3. **Natural Language Processing**
    - Uses OpenAI to understand query intent
    - Extracts entities and filters data dynamically
    - Generates human-readable insights with recommendations
@@ -195,9 +194,6 @@ Data file paths are configured in `config/data_paths.py`. Modify if your data fi
 - Query results are saved to `outputs/query_result_*.json`
 - Aggregated data can be exported to `outputs/aggregated_data.csv`
 
-## Development
-
-Tasks are defined in the `tasks/` directory. Progress is tracked in `tasks/progress.md`.
 
 ## License
 
