@@ -50,7 +50,7 @@ class QueryIntentAnalyzer:
 Analyze queries and extract structured information.
 
 Available entities:
-- Cities: Mumbai, Delhi, Bangalore, Chennai, Pune, etc.
+- Cities: Mumbai, Delhi (or New Delhi), Bangalore (or Bengaluru), Chennai, Pune, etc.
 - Warehouses: identified by ID (1-50)
 - Drivers: identified by ID
 - Clients: identified by ID
@@ -60,13 +60,17 @@ Available metrics:
 - failure_rate, delay_time, delivery_count, complaint_count
 - root_causes, trends, comparisons
 
+IMPORTANT: For comparison queries (e.g., "compare between X and Y"), extract ALL entities being compared.
+- If comparing cities, extract ALL cities mentioned in the "entities" field as an array: {"cities": ["Mumbai", "Delhi"]}
+- For comparison queries, also populate the "comparison" field with type "between_entities" and list all entities
+
 Return JSON with:
 {
     "query_type": "root_cause" | "comparison" | "trend" | "performance" | "general",
-    "entities": {"city": "...", "warehouse_id": ..., "client_id": ..., etc.},
+    "entities": {"city": "..." OR "cities": ["...", "..."], "warehouse_id": ..., "client_id": ..., etc.},
     "metrics": ["failure_rate", "delay_time", ...],
     "time_period": {"type": "absolute" | "relative", "value": "..."},
-    "comparison": {"type": "between_entities" | "over_time", "entities": [...]},
+    "comparison": {"type": "between_entities" | "over_time", "entities": [{"city": "..."}, {"city": "..."}]},
     "analysis_focus": "what the user wants to know"
 }"""
             
@@ -118,12 +122,27 @@ Return JSON with:
         elif any(word in query_lower for word in ['performance', 'how well', 'efficiency']):
             intent['query_type'] = 'performance'
         
-        # Extract city mentions
-        cities = ['mumbai', 'delhi', 'bangalore', 'chennai', 'pune', 'ahmedabad', 'surat', 'nagpur', 'mysuru', 'coimbatore']
-        for city in cities:
+        # Extract city mentions - extract ALL cities for comparison queries
+        city_list = ['mumbai', 'delhi', 'new delhi', 'bangalore', 'bengaluru', 'chennai', 'pune', 
+                     'ahmedabad', 'surat', 'nagpur', 'mysuru', 'coimbatore']
+        found_cities = []
+        for city in city_list:
             if city in query_lower:
-                intent['entities']['city'] = city.capitalize()
-                break
+                # Handle "New Delhi" vs "Delhi"
+                if city == 'delhi' and 'new delhi' in query_lower:
+                    continue  # Skip "delhi" if "new delhi" is present
+                found_cities.append(city.title() if ' ' in city else city.capitalize())
+        
+        # For comparison queries, store all cities; otherwise store single city
+        if intent['query_type'] == 'comparison' and len(found_cities) > 0:
+            intent['entities']['cities'] = found_cities
+            # Also populate comparison entities
+            intent['comparison'] = {
+                'type': 'between_entities',
+                'entities': [{'city': city} for city in found_cities]
+            }
+        elif len(found_cities) > 0:
+            intent['entities']['city'] = found_cities[0]
         
         # Extract time mentions
         if 'yesterday' in query_lower:

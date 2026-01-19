@@ -80,12 +80,38 @@ class AnalysisExecutor:
         
         if comparison_type == 'between_entities':
             entities = comparison.get('entities', [])
-            if len(entities) >= 2 and 'city' in entities[0]:
-                # Compare cities
-                return self._compare_cities(data, entities[0], entities[1])
-            elif len(entities) >= 2 and 'warehouse' in entities[0]:
-                # Compare warehouses
-                return self._compare_warehouses(data, entities[0], entities[1])
+            
+            # Extract cities from comparison entities
+            if len(entities) >= 2:
+                city1 = None
+                city2 = None
+                
+                # Try to extract cities from entities list
+                for entity in entities:
+                    if isinstance(entity, dict):
+                        if 'city' in entity:
+                            if city1 is None:
+                                city1 = entity['city']
+                            elif city2 is None:
+                                city2 = entity['city']
+                    elif isinstance(entity, str):
+                        # Direct city name
+                        if city1 is None:
+                            city1 = entity
+                        elif city2 is None:
+                            city2 = entity
+                
+                # Fallback: try to get cities from query_analysis entities
+                if city1 and city2:
+                    return self._compare_cities(data, city1, city2)
+                elif query_analysis.get('entities', {}).get('cities'):
+                    cities_list = query_analysis['entities']['cities']
+                    if isinstance(cities_list, list) and len(cities_list) >= 2:
+                        return self._compare_cities(data, cities_list[0], cities_list[1])
+                
+                # Try warehouse comparison
+                if len(entities) >= 2 and 'warehouse' in str(entities[0]).lower():
+                    return self._compare_warehouses(data, entities[0], entities[1])
         
         # Default: compare time periods or other dimensions
         return self._general_comparison(data)

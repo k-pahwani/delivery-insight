@@ -55,8 +55,19 @@ class DataFilter:
                 ]
                 logger.info(f"Applied date filter: {start_date} to {end_date}")
         
-        # City filter
-        if 'city' in filters and filters['city']:
+        # City filter - handle both single and multiple cities
+        if 'cities' in filters and filters['cities']:
+            # Multiple cities (for comparison queries)
+            cities_list = filters['cities']
+            if isinstance(cities_list, list) and len(cities_list) > 0:
+                # Filter to include any of the cities
+                city_mask = pd.Series([False] * len(filtered_data))
+                for city in cities_list:
+                    city_mask |= filtered_data['city'].str.contains(city, case=False, na=False)
+                filtered_data = filtered_data[city_mask]
+                logger.info(f"Applied cities filter: {cities_list}")
+        elif 'city' in filters and filters['city']:
+            # Single city
             city = filters['city']
             filtered_data = filtered_data[
                 filtered_data['city'].str.contains(city, case=False, na=False)

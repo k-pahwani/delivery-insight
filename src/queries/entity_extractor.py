@@ -67,8 +67,20 @@ class EntityExtractor:
         entities = query_analysis.get('entities', {})
         extracted = {}
         
-        # Extract city
-        if 'city' in entities:
+        # Extract city/cities - handle both single and multiple cities
+        if 'cities' in entities:
+            # Multiple cities (for comparison queries)
+            cities_list = entities['cities']
+            if isinstance(cities_list, list):
+                matched_cities = []
+                for city_name in cities_list:
+                    matched = self._match_city(city_name)
+                    if matched:
+                        matched_cities.append(matched)
+                if matched_cities:
+                    extracted['cities'] = matched_cities
+        elif 'city' in entities:
+            # Single city
             city = self._match_city(entities['city'])
             if city:
                 extracted['city'] = city
@@ -110,16 +122,27 @@ class EntityExtractor:
         if not city_name:
             return None
         
-        city_lower = str(city_name).lower()
+        city_lower = str(city_name).lower().strip()
+        
+        # Handle special cases: "Delhi" should match "New Delhi"
+        if city_lower == 'delhi':
+            city_lower = 'new delhi'
         
         # Exact match
         for city in self.available_entities['cities']:
             if city.lower() == city_lower:
                 return city
         
-        # Partial match
+        # Partial match (check if query city is contained in data city or vice versa)
         for city in self.available_entities['cities']:
-            if city_lower in city.lower() or city.lower() in city_lower:
+            city_data_lower = city.lower()
+            # Check if query city name is contained in data city name
+            if city_lower in city_data_lower:
+                return city
+            # Check if data city name (without common prefixes) matches query
+            # e.g., "New Delhi" -> "Delhi" should match
+            city_without_prefix = city_data_lower.replace('new ', '').replace('old ', '')
+            if city_lower == city_without_prefix or city_lower in city_without_prefix:
                 return city
         
         return None
